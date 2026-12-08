@@ -4,7 +4,18 @@ import pandas as pd
 import joblib
 
 # Load the saved model
-model = joblib.load("models/house_price_model.pkl")
+import os
+import joblib
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+MODEL_PATH = os.path.join(
+    BASE_DIR,
+    "models",
+    "house_price_model.pkl"
+)
+
+model = joblib.load(MODEL_PATH)
 
 # Configure the application
 st.set_page_config(
